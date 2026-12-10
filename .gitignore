@@ -1,5 +1,8 @@
 tmp/
 
+# Machine-specific Docker Compose settings (see .env.example)
+.env
+
 # Gradle
 .gradle/
 build/

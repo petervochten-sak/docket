@@ -22,7 +22,7 @@ One Gradle build (Kotlin DSL, version catalog in `gradle/libs.versions.toml`) wi
 
 ```bash
 ./gradlew build                      # build and test everything
-./gradlew :backend:bootRun           # run the backend on http://localhost:8470 (storage in ./data)
+./gradlew :backend:bootRun           # run the backend on http://localhost:8470 (storage in ./data, a separate dev folder)
 ./gradlew :backend:test              # backend tests
 ./gradlew :backend:test --tests 'app.docket.SomeTest'   # a single test class
 ./gradlew :android:assembleDebug     # build the debug APK
@@ -53,7 +53,12 @@ These versions are newer than much of the documentation online; check the API fo
 
 Docket owns host ports 8470-8479; other projects on this machine use 8080, 5005 and most of the 8000/9000 ranges. The app listens on 8470 (`SERVER_PORT` overrides it) and the remote debugger on 8475. Put any new Docket service in this range.
 
+## Storage folders
+
+- Docker: the real data lives on the host in `DOCKET_DATA_DIR` (set in `.env`, git-ignored; template in `.env.example`), normally `/home/peter/share/docket`. That folder is backed up and shared over SMB (Samba share `shared-data`, `force user = peter`), so files are edited both by the backend and by hand.
+- The container runs as UID/GID 1000 (`DOCKET_UID`/`DOCKET_GID`), so files it writes belong to the host user and stay editable over SMB.
+- `./gradlew :backend:bootRun` uses `./data` in the repository root, a git-ignored dev folder; it never touches the real data unless `DOCKET_STORAGE_ROOT` points there.
+
 ## Local files
 
-- `data/` is the storage folder when running locally; it is git-ignored.
 - `tmp/` is git-ignored; one-off helper scripts go in `tmp/scripts/`.

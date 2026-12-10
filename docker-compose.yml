@@ -1,8 +1,11 @@
 services:
   docket:
     build: ./backend
+    # Run as the host user so item files stay editable by hand and over SMB.
+    user: "${DOCKET_UID:-1000}:${DOCKET_GID:-1000}"
     ports:
       - "8470:8470"
     volumes:
-      - ./data:/data
+      # Storage folder on the host; set DOCKET_DATA_DIR in .env (see .env.example).
+      - "${DOCKET_DATA_DIR:?Set DOCKET_DATA_DIR in .env}:/data"
     restart: unless-stopped

@@ -29,6 +29,11 @@ tasks.bootJar {
     archiveFileName = "docket-backend.jar"
 }
 
+// Run from the repository root so the default storage folder is ./data there.
+tasks.bootRun {
+    workingDir = rootDir
+}
+
 tasks.withType<Test> {
     useJUnitPlatform()
 }
