@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: docket
+
+docket:
+  # Root folder of the Markdown storage (one folder per project, plus Inbox and Archive).
+  storage-root: ${DOCKET_STORAGE_ROOT:./data}

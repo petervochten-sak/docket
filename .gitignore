@@ -1,0 +1,19 @@
+tmp/
+
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Android
+local.properties
+*.apk
+*.aab
+
+# Local storage used when running the backend
+data/

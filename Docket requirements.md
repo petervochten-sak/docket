@@ -83,20 +83,22 @@ Guiding principle: as little new technology as possible; Kotlin throughout. Deve
 | :---- | :---- |
 | Backend | Kotlin with Spring Boot (lightweight), deployed in Docker |
 | Android app | Kotlin with Jetpack Compose |
-| Web front end | **Open choice** – see below |
+| Web front end | Thymeleaf \+ htmx, server-rendered by the Spring Boot backend – see below |
 
 - The backend exposes a clean API for the Android app, so the web front end can be replaced later without changing the rest.
 
-### Web front end – open choice
+### Web front end – decision
 
-**Option A: Thymeleaf \+ htmx (server-rendered by the Spring Boot backend)**
+**Decision (10 December 2026): Option A, Thymeleaf \+ htmx.** Option B is kept below for reference.
+
+**Option A (chosen): Thymeleaf \+ htmx (server-rendered by the Spring Boot backend)**
 
 - Mature, simple and stable; no JavaScript framework.  
 - Ticking off items, editing and switching projects work without full page reloads.  
 - Dropping a file to create an item needs only a few lines of JavaScript.  
 - Downside: a second UI approach next to Jetpack Compose.
 
-**Option B: Compose Multiplatform (web via WebAssembly)**
+**Option B (not chosen): Compose Multiplatform (web via WebAssembly)**
 
 - Same UI technology and code as the Android app; all Kotlin.  
 - Downsides: web support is less mature, fewer libraries and less documentation, larger first page load, pages behave less like a normal website (e.g. text selection), file drop may need a workaround.  
