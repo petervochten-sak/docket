@@ -1,8 +1,8 @@
-# Opens a remote debugger on port 5005. Use only for development:
+# Opens a remote debugger on port 8475. Use only for development:
 #   docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
 services:
   docket:
     environment:
-      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+      JAVA_TOOL_OPTIONS: "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8475"
     ports:
-      - "5005:5005"
+      - "8475:8475"

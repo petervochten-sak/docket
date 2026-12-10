@@ -22,7 +22,7 @@ One Gradle build (Kotlin DSL, version catalog in `gradle/libs.versions.toml`) wi
 
 ```bash
 ./gradlew build                      # build and test everything
-./gradlew :backend:bootRun           # run the backend on http://localhost:8080 (storage in ./data)
+./gradlew :backend:bootRun           # run the backend on http://localhost:8470 (storage in ./data)
 ./gradlew :backend:test              # backend tests
 ./gradlew :backend:test --tests 'app.docket.SomeTest'   # a single test class
 ./gradlew :android:assembleDebug     # build the debug APK
@@ -30,7 +30,7 @@ One Gradle build (Kotlin DSL, version catalog in `gradle/libs.versions.toml`) wi
 
 # Docker (build the jar first)
 ./gradlew :backend:bootJar && docker compose up --build
-# Same, with a remote debugger on port 5005
+# Same, with a remote debugger on port 8475
 ./gradlew :backend:bootJar && docker compose -f docker-compose.yml -f docker-compose.debug.yml up --build
 ```
 
@@ -48,6 +48,10 @@ These versions are newer than much of the documentation online; check the API fo
 - Spring Boot 4: the web starter is `spring-boot-starter-webmvc` (not `-web`), and Jackson 3 uses the `tools.jackson` packages.
 - htmx 4 (served from a WebJar at `/webjars/htmx.org/dist/htmx.min.js`) differs from htmx 1 and 2.
 - AGP 9 has built-in Kotlin support, so the Android module applies no Kotlin Android plugin. Compose needs `compileSdk` 37.1 or higher; the module uses 37.2.
+
+## Ports
+
+Docket owns host ports 8470-8479; other projects on this machine use 8080, 5005 and most of the 8000/9000 ranges. The app listens on 8470 (`SERVER_PORT` overrides it) and the remote debugger on 8475. Put any new Docket service in this range.
 
 ## Local files
 

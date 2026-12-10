@@ -4,5 +4,5 @@ WORKDIR /app
 COPY build/libs/docket-backend.jar app.jar
 ENV DOCKET_STORAGE_ROOT=/data
 VOLUME /data
-EXPOSE 8080
+EXPOSE 8470
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -1,3 +1,7 @@
+server:
+  # Docket uses ports 8470-8479 on the host: 8470 for the app, 8475 for the remote debugger.
+  port: ${SERVER_PORT:8470}
+
 spring:
   application:
     name: docket

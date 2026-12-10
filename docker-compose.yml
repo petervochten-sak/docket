@@ -2,7 +2,7 @@ services:
   docket:
     build: ./backend
     ports:
-      - "8080:8080"
+      - "8470:8470"
     volumes:
       - ./data:/data
     restart: unless-stopped
